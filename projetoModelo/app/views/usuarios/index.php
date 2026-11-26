@@ -5,440 +5,445 @@ if (session_status() === PHP_SESSION_NONE) {
 
 $baseUrl = '/ProjetoModelo';
 $usuarios = $usuarios ?? [];
-$sucesso = $_SESSION['sucesso_usuario'] ?? ($sucesso ?? null);
-$erro = $_SESSION['erro_usuario'] ?? ($erro ?? null);
-unset($_SESSION['sucesso_usuario'], $_SESSION['erro_usuario']);
+$erroMsg = $_SESSION['erro_usuario'] ?? ($erro ?? null);
+$sucessoMsg = $_SESSION['sucesso_usuario'] ?? ($sucesso ?? null);
+unset($_SESSION['erro_usuario'], $_SESSION['sucesso_usuario']);
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lista de Usuários — Distribuidora LS</title>
-    <link rel="icon" type="image/png" href="<?= $baseUrl ?>/public/favicon/icons8-copo-g-48.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-page: #f1f5f9;
-            --bg-card: #ffffff;
-            --brand-primary: #0f2942;
-            --accent: #1d4ed8;
-            --accent-hover: #1e40af;
-            --accent-soft: #eff6ff;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --border: #e2e8f0;
-            --input-border: #cbd5e1;
-            --danger: #b91c1c;
-            --danger-bg: #fef2f2;
-            --danger-border: #fecaca;
-            --success: #15803d;
-            --success-bg: #f0fdf4;
-            --success-border: #bbf7d0;
-            --radius: 14px;
-            --shadow: 0 18px 38px -18px rgba(15, 23, 42, 0.22);
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usuários | Distribuidora LS</title>
+  <link rel="icon" type="image/png" href="<?= $baseUrl ?>/public/favicon/icons8-copo-g-48.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --brand-primary: #0f2942;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --input-border: #cbd5e1;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --radius: 14px;
+      --shadow: 0 18px 38px -18px rgba(15, 23, 42, 0.22);
+    }
 
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
-        body {
-            margin: 0;
-            min-height: 100vh;
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background: linear-gradient(135deg, #e2e8f0 0%, var(--bg-page) 55%, #dbeafe 100%);
-            color: var(--text-main);
-            padding: 28px 16px;
-        }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(135deg, #e2e8f0 0%, var(--bg-page) 55%, #dbeafe 100%);
+      padding: 28px 16px;
+    }
 
-        .container {
-            max-width: 1040px;
-            margin: 0 auto;
-        }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
 
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            overflow: hidden;
-        }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
 
-        .topo {
-            padding: 24px 28px;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-        }
+    .topo {
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
 
-        .badge-topo {
-            display: inline-block;
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--accent);
-            background: var(--accent-soft);
-            padding: 5px 11px;
-            border-radius: 999px;
-            margin-bottom: 8px;
-        }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
 
-        .topo h2 {
-            margin: 0;
-            font-size: 24px;
-            font-weight: 700;
-            line-height: 1.2;
-            color: var(--text-main);
-        }
+    .topo h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
 
-        .topo p {
-            margin: 4px 0 0;
-            font-size: 14px;
-            color: var(--text-muted);
-        }
+    .topo p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
 
-        .acoes-topo {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
+    .topo-acoes {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
 
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            padding: 10px 16px;
-            border-radius: 8px;
-            font-family: inherit;
-            font-size: 14px;
-            font-weight: 600;
-            text-decoration: none;
-            border: 1px solid transparent;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
+    .btn-voltar-inicio {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid var(--input-border);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
 
-        .btn-primary {
-            background: var(--brand-primary);
-            color: #ffffff;
-        }
+    .btn-voltar-inicio:hover {
+      background: #f8fafc;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
 
-        .btn-primary:hover {
-            background: var(--accent-hover);
-        }
+    .btn-novo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 8px;
+      background: var(--brand-primary);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+      white-space: nowrap;
+    }
 
-        .btn-outline {
-            background: #ffffff;
-            color: var(--text-main);
-            border-color: var(--input-border);
-        }
+    .btn-novo:hover {
+      background: var(--accent-hover);
+    }
 
-        .btn-outline:hover {
-            background: #f8fafc;
-        }
+    .corpo {
+      padding: 22px 28px 28px;
+    }
 
-        .corpo {
-            padding: 22px 28px 28px;
-        }
+    .alerta {
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 18px;
+      border: 1px solid transparent;
+    }
 
-        .alerta {
-            padding: 12px 14px;
-            border-radius: 8px;
-            font-size: 14px;
-            margin-bottom: 18px;
-            border: 1px solid transparent;
-        }
+    .alerta-erro {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
 
-        .alerta-sucesso {
-            background: var(--success-bg);
-            border-color: var(--success-border);
-            color: var(--success);
-        }
+    .alerta-sucesso {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
 
-        .alerta-erro {
-            background: var(--danger-bg);
-            border-color: var(--danger-border);
-            color: var(--danger);
-        }
+    .barra-filtro {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
 
-        .barra-ferramentas {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 16px;
-        }
+    .filtro-input {
+      width: 100%;
+      max-width: 340px;
+      height: 38px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-main);
+      background: #ffffff;
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
 
-        .campo-busca {
-            width: 100%;
-            max-width: 340px;
-            height: 40px;
-            padding: 0 12px;
-            border: 1px solid var(--input-border);
-            border-radius: 8px;
-            font-family: inherit;
-            font-size: 14px;
-            color: var(--text-main);
-            background: #ffffff;
-        }
+    .filtro-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
 
-        .campo-busca:focus {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
-        }
+    .contador-registros {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
 
-        .contador {
-            font-size: 13px;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
+    .tabela-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
 
-        .tabela-responsiva {
-            width: 100%;
-            overflow-x: auto;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-        }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14px;
+    }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: 14px;
-        }
+    thead th {
+      background: #f8fafc;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
 
-        th {
-            background: #f8fafc;
-            color: var(--text-muted);
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            padding: 12px 16px;
-            border-bottom: 1px solid var(--border);
-            white-space: nowrap;
-        }
+    tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-main);
+      vertical-align: middle;
+    }
 
-        td {
-            padding: 13px 16px;
-            border-bottom: 1px solid var(--border);
-            vertical-align: middle;
-        }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
 
-        tbody tr:last-child td {
-            border-bottom: none;
-        }
+    tbody tr:hover {
+      background: #f8fafc;
+    }
 
-        tbody tr:hover {
-            background: #f8fafc;
-        }
+    .badge-perfil {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-transform: capitalize;
+    }
 
-        .badge {
-            display: inline-block;
-            padding: 4px 10px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 600;
-            background: #f1f5f9;
-            color: var(--text-main);
-        }
+    .acoes-celula {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
 
-        .badge-admin {
-            background: var(--accent-soft);
-            color: var(--accent);
-            border: 1px solid #bfdbfe;
-        }
+    .link-acao {
+      display: inline-flex;
+      align-items: center;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--input-border);
+      color: var(--text-main);
+      background: #ffffff;
+      transition: all 0.15s ease;
+    }
 
-        .acoes-linha {
-            display: inline-flex;
-            gap: 8px;
-            white-space: nowrap;
-        }
+    .link-acao:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
 
-        .acao-link {
-            padding: 6px 11px;
-            border-radius: 6px;
-            font-size: 13px;
-            font-weight: 600;
-            text-decoration: none;
-            border: 1px solid transparent;
-        }
+    .link-excluir {
+      color: var(--danger);
+      border-color: var(--danger-border);
+      background: #ffffff;
+    }
 
-        .acao-editar {
-            color: var(--accent);
-            background: var(--accent-soft);
-            border-color: #bfdbfe;
-        }
+    .link-excluir:hover {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
 
-        .acao-editar:hover {
-            background: #dbeafe;
-        }
+    .vazio {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+    }
 
-        .acao-excluir {
-            color: var(--danger);
-            background: var(--danger-bg);
-            border-color: var(--danger-border);
-        }
+    @media (max-width: 640px) {
+      .topo,
+      .corpo {
+        padding: 20px 16px;
+      }
 
-        .acao-excluir:hover {
-            background: #fee2e2;
-        }
+      .topo-acoes {
+        width: 100%;
+        flex-direction: column;
+      }
 
-        .vazio {
-            text-align: center;
-            padding: 28px 16px;
-            color: var(--text-muted);
-        }
+      .btn-voltar-inicio,
+      .btn-novo {
+        width: 100%;
+      }
 
-        @media (max-width: 640px) {
-            .topo,
-            .corpo {
-                padding: 20px 16px;
-            }
-
-            .acoes-topo {
-                width: 100%;
-            }
-
-            .acoes-topo .btn {
-                flex: 1;
-            }
-        }
-    </style>
+      .filtro-input {
+        max-width: 100%;
+      }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <div class="card">
-            <div class="topo">
-                <div>
-                    <span class="badge-topo">Distribuidora LS • tbl_usuario</span>
-                    <h2>Controle de Usuários</h2>
-                    <p>Gerencie os colaboradores, operadores e perfis de acesso da Distribuidora LS.</p>
-                </div>
-
-                <div class="acoes-topo">
-                    <a class="btn btn-outline" href="<?= $baseUrl ?>/index.php?controller=painel&action=index">← Início</a>
-                    <a class="btn btn-primary" href="<?= $baseUrl ?>/index.php?controller=usuario&action=cadastrar">+ Novo Usuário</a>
-                </div>
-            </div>
-
-            <div class="corpo">
-                <?php if (!empty($sucesso)): ?>
-                    <div class="alerta alerta-sucesso" role="status">
-                        <?= htmlspecialchars($sucesso, ENT_QUOTES, 'UTF-8') ?>
-                    </div>
-                <?php endif; ?>
-
-                <?php if (!empty($erro)): ?>
-                    <div class="alerta alerta-erro" role="alert">
-                        <?= htmlspecialchars($erro, ENT_QUOTES, 'UTF-8') ?>
-                    </div>
-                <?php endif; ?>
-
-                <div class="barra-ferramentas">
-                    <input
-                        type="search"
-                        id="buscaUsuario"
-                        class="campo-busca"
-                        placeholder="Buscar por nome, login ou perfil..."
-                        aria-label="Buscar usuário"
-                    >
-                    <span class="contador" id="contadorUsuarios">
-                        <?= count($usuarios) ?> usuário(s) encontrado(s)
-                    </span>
-                </div>
-
-                <div class="tabela-responsiva">
-                    <table id="tabelaUsuarios">
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Nome</th>
-                                <th>Login</th>
-                                <th>Perfil</th>
-                                <th>Ações</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <?php if (empty($usuarios)): ?>
-                                <tr>
-                                    <td colspan="5" class="vazio">Nenhum registro encontrado.</td>
-                                </tr>
-                            <?php else: ?>
-                                <?php foreach ($usuarios as $u): ?>
-                                    <?php
-                                        $id = (int) ($u['id'] ?? 0);
-                                        $nome = (string) ($u['nome'] ?? '');
-                                        $login = (string) ($u['login'] ?? '');
-                                        $perfil = (string) ($u['perfil'] ?? '');
-                                        $isAdmin = strtolower(trim($perfil)) === 'admin';
-                                    ?>
-                                    <tr class="linha-usuario">
-                                        <td><?= $id ?></td>
-                                        <td><?= htmlspecialchars($nome, ENT_QUOTES, 'UTF-8') ?></td>
-                                        <td><?= htmlspecialchars($login, ENT_QUOTES, 'UTF-8') ?></td>
-                                        <td>
-                                            <span class="badge <?= $isAdmin ? 'badge-admin' : '' ?>">
-                                                <?= htmlspecialchars($perfil, ENT_QUOTES, 'UTF-8') ?>
-                                            </span>
-                                        </td>
-                                        <td>
-                                            <div class="acoes-linha">
-                                                <a
-                                                    class="acao-link acao-editar"
-                                                    href="<?= $baseUrl ?>/index.php?controller=usuario&action=editar&id=<?= $id ?>"
-                                                >
-                                                    Editar
-                                                </a>
-                                                <a
-                                                    class="acao-link acao-excluir"
-                                                    href="<?= $baseUrl ?>/index.php?controller=usuario&action=excluir&id=<?= $id ?>"
-                                                    onclick="return confirm('Deseja excluir o usuário <?= htmlspecialchars(addslashes($nome), ENT_QUOTES, 'UTF-8') ?>?')"
-                                                >
-                                                    Excluir
-                                                </a>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                <?php endforeach; ?>
-                            <?php endif; ?>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+  <div class="container">
+    <div class="card">
+      <div class="topo">
+        <div>
+          <span class="badge">Distribuidora LS • Usuários</span>
+          <h2>Controle de Usuários</h2>
+          <p>Gerencie contas, clientes e equipe da Distribuidora LS</p>
         </div>
+
+        <div class="topo-acoes">
+          <a href="<?= $baseUrl ?>/index.php?controller=painel&action=index" class="btn-voltar-inicio">← Voltar ao Início</a>
+          <a href="index.php?controller=usuario&action=cadastrar" class="btn-novo">+ Novo Usuário</a>
+        </div>
+      </div>
+
+      <div class="corpo">
+        <?php if (!empty($sucessoMsg)): ?>
+          <div class="alerta alerta-sucesso" role="status">
+            <?= htmlspecialchars($sucessoMsg, ENT_QUOTES, 'UTF-8') ?>
+          </div>
+        <?php endif; ?>
+
+        <?php if (!empty($erroMsg)): ?>
+          <div class="alerta alerta-erro" role="alert">
+            <?= htmlspecialchars($erroMsg, ENT_QUOTES, 'UTF-8') ?>
+          </div>
+        <?php endif; ?>
+
+        <div class="barra-filtro">
+          <input
+            type="search"
+            id="filtroUsuario"
+            class="filtro-input"
+            placeholder="Buscar por nome, login ou perfil..."
+            aria-label="Buscar usuário"
+          >
+          <span class="contador-registros" id="contadorRegistros">
+            <?= count($usuarios) ?> <?= count($usuarios) === 1 ? 'registro' : 'registros' ?>
+          </span>
+        </div>
+
+        <div class="tabela-wrap">
+          <table id="tabelaUsuarios">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Login</th>
+                <th>Perfil</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php if (empty($usuarios)): ?>
+                <tr>
+                  <td colspan="5" class="vazio">Nenhum registro encontrado.</td>
+                </tr>
+              <?php else: ?>
+                <?php foreach ($usuarios as $u): ?>
+                  <?php $idU = (int) ($u['id'] ?? 0); ?>
+                  <tr class="linha-usuario">
+                    <td>#<?= $idU ?></td>
+                    <td><?= htmlspecialchars((string) ($u['nome'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars((string) ($u['login'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                    <td>
+                      <span class="badge-perfil">
+                        <?= htmlspecialchars((string) ($u['perfil'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
+                      </span>
+                    </td>
+                    <td>
+                      <div class="acoes-celula">
+                        <a href="index.php?controller=usuario&action=editar&id=<?= $idU ?>" class="link-acao">Editar</a>
+                        <a
+                          href="index.php?controller=usuario&action=excluir&id=<?= $idU ?>"
+                          class="link-acao link-excluir"
+                          onclick="return confirm('Deseja excluir este usuário?')"
+                        >Excluir</a>
+                      </div>
+                    </td>
+                  </tr>
+                <?php endforeach; ?>
+              <?php endif; ?>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
+  </div>
 
-    <script>
-        (function () {
-            const busca = document.getElementById('buscaUsuario');
-            const linhas = Array.from(document.querySelectorAll('#tabelaUsuarios tbody tr.linha-usuario'));
-            const contador = document.getElementById('contadorUsuarios');
-            if (!busca || !contador) return;
+  <script>
+    (function () {
+      const inputBusca = document.getElementById('filtroUsuario');
+      const linhas = Array.from(document.querySelectorAll('#tabelaUsuarios tbody tr.linha-usuario'));
+      const contador = document.getElementById('contadorRegistros');
+      if (!inputBusca || !contador || linhas.length === 0) return;
 
-            busca.addEventListener('input', function () {
-                const termo = busca.value.trim().toLowerCase();
-                let visiveis = 0;
+      inputBusca.addEventListener('input', function () {
+        const termo = inputBusca.value.trim().toLowerCase();
+        let visiveis = 0;
 
-                linhas.forEach(function (linha) {
-                    const corresponde = termo === '' || linha.textContent.toLowerCase().includes(termo);
-                    linha.style.display = corresponde ? '' : 'none';
-                    if (corresponde) visiveis++;
-                });
+        linhas.forEach(function (linha) {
+          const texto = linha.textContent.toLowerCase();
+          const corresponde = texto.includes(termo);
+          linha.style.display = corresponde ? '' : 'none';
+          if (corresponde) visiveis += 1;
+        });
 
-                contador.textContent = visiveis + ' usuário(s) encontrado(s)';
-            });
-        })();
-    </script>
+        contador.textContent = visiveis + (visiveis === 1 ? ' registro' : ' registros');
+      });
+    })();
+  </script>
 </body>
 </html>
